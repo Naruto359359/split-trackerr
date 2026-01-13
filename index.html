@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Трекер расходов</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input, button { padding: 10px; margin: 5px; width: 90%; }
+        button { background: blue; color: white; border: none; }
+    </style>
+</head>
+<body>
+    <h1>💰 Трекер расходов</h1>
+    <input id="name" placeholder="Что купили?"><br>
+    <input id="summa" placeholder="Сколько?"><br>
+    <button onclick="add()">Добавить</button>
+    <div id="list"></div>
+    
+    <script>
+        let траты = [];
+        
+        function add() {
+            const что = document.getElementById('name').value;
+            const сколько = document.getElementById('summa').value;
+            
+            if (что && сколько) {
+                траты.push(`${что}: ${сколько}₽`);
+                document.getElementById('list').innerHTML = 
+                    траты.map(т => `<p>${т}</p>`).join('');
+                
+                document.getElementById('name').value = '';
+                document.getElementById('summa').value = '';
+            }
+        }
+        
+        if (window.Telegram && Telegram.WebApp) {
+            Telegram.WebApp.expand();
+        }
+    </script>
+</body>
+</html>
